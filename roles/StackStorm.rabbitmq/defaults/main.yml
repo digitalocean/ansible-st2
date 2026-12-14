@@ -6,4 +6,4 @@ rabbitmq_plugins: []
 # Set to "present" to install latest version, or specify specific version
 rabbitmq_version: "3.11.15-1"
 # Use version or wildcard
-erlang_version: "1:25.3.2-1"
+erlang_version: "1:25.3.2.21-1"

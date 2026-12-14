@@ -13,11 +13,21 @@
     enabled: false
     state: stopped
 
-- name: Create our apt list for rabbitmq-erlang
+- name: Create our apt list for erlang
   become: true
   copy:
-    dest: /etc/apt/sources.list.d/stackstorm_rabbitmq_erlang.list
+    dest: /etc/apt/sources.list.d/stackstorm_erlang.list
     content: "deb      \"https://artifactory.internal.digitalocean.com/artifactory/deb-dev-local\" jammy main"
+    mode: '0644'
+  notify: update apt
+  tags: rabbitmq
+
+# This is still in the focal main repo. The erlang deps are in jammy. Should be moved to jammy.
+- name: Create our apt list for rabbitmq
+  become: true
+  copy:
+    dest: /etc/apt/sources.list.d/stackstorm_rabbitmq.list
+    content: "deb      \"https://artifactory.internal.digitalocean.com/artifactory/deb-dev-local\" focal main"
     mode: '0644'
   notify: update apt
   tags: rabbitmq
