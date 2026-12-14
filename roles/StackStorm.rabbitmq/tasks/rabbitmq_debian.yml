@@ -172,8 +172,3 @@
     - erlang-syntax-tools
     - erlang-tools
     - erlang-xmerl
-
-- name: Run chef
-  become: true
-  ansible.builtin.command:
-    cmd: chef-client
